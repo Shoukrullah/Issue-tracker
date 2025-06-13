@@ -1,0 +1,32 @@
+.borderBottom {
+    border-bottom: 1px solid var(--dark--brand--4);
+}
+.NavbarContainer {
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+    padding: 1.3rem 0;
+    position: relative;
+}
+
+
+.NavbarContainer ul {
+    display: flex;
+    gap: 3rem;
+}
+.NavbarContainer ul li {
+    color: var(--dark--brand--3);
+    transition: color .01s;
+}
+.NavbarContainer ul li:hover {
+    color: var(--dark--brand--1);
+}
+
+.NavbarContainer svg {
+    color: var(--dark--brand--2);
+    cursor: pointer;
+    width: 2rem;
+    height: 2rem;
+    position: relative;
+    top:.2rem;
+}

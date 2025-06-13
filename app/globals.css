@@ -1,0 +1,72 @@
+/* @import "tailwindcss"; */
+
+/* 
+************************************
+
+TYPOGRAPHY SYSTEM
+
+01--Font sizes (px):
+10 / 10.4 / 12 / 14 / 16 / 22 / 24 / 28 / 32 / 40 / 64
+
+02--SPACING(gap) System (px):
+2 / 5 / 
+
+03--Some more Arbitrary Colors:
+
+04--Line heights:
+1.4 / 
+
+05--Shadows:
+
+06--Border--radius:
+
+************************************** */
+
+*,
+*::after,
+*::before {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+:root {
+  --primary--color: ;
+  --secondary--color: ;
+  --ternary--color: ;
+  --dark--brand--1: #030712;
+  --dark--brand--2: #1f2937;
+  --dark--brand--3: #57534e;
+  --dark--brand--4: #e5e7eb;
+}
+html {
+  font-size: 62.5%;
+  scroll-behavior: smooth;
+}
+body {
+  font-size: 1.6rem;
+  line-height: 1.4;
+  font-family: inherit;
+  font-family: inherit;
+  color: var(--dark--brand--1);
+}
+
+ul {
+  list-style: none;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+/* ------------------------------------------*/
+/* Utility Classes
+/* ------------------------------------------*/
+.max-width {
+  max-width: 125rem;
+  margin: 0 auto;
+}
+/* ------------------------------------------*/
+/* active classes
+/* ------------------------------------------*/
+.active-Link {
+  color: var(--dark--brand--1);
+}
