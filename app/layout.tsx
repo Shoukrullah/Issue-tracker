@@ -10,15 +10,16 @@ import Navbar from "./_components/Navbar";
 
 const Inter = localFont({
   src:'../public/fonts/Inter-Regular.woff2',
-  variable:'--inter'
+  variable:'--inter',
+  
 })
-interface Props {
-  children: React.ReactNode
-}
 export const metadata: Metadata = {
   title: "Issue Tracker",
   description: "Issue tracker for best user experience",
 };
+interface Props {
+  children: React.ReactNode
+}
 
 
 function RootLayout({children}:Props) {
