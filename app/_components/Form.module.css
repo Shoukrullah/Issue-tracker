@@ -1,0 +1,35 @@
+.formContainer {
+  /* background-color: lightblue; */
+  /* padding: 1rem; */
+  margin-top: 3rem;
+}
+
+.formContainer input[type="text"] {
+  margin-bottom: 0.9rem;
+}
+
+.formContainer textarea {
+  margin-bottom: 0.5rem;
+  resize: none;
+}
+.inputs {
+  border: 1px solid var(--dark--brand--4);
+  padding: 0.6rem;
+  width: 50%;
+  border-radius: 0.3rem;
+  outline: none;
+}
+.formContainer .inputs:focus {
+  border-color: var(--dark--brand--2);
+}
+
+
+/* .isSubmitting {
+
+} */
+.error {
+  border-color: var(--error--brand--1) !important;
+} 
+.green {
+  border-color: var(--green--brand--1) !important;
+}

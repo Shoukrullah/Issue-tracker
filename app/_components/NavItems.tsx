@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import navigationItems from "../static/navigation";
+import navigationItems from "../lib/navigation";
 import { usePathname } from "next/navigation";
 
 function NavItems() {

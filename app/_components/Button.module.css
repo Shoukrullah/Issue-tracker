@@ -1,0 +1,18 @@
+.button {
+  outline: 0;
+  background-color: var(--primary--color);
+  /* border: 1px solid var(--dark--brand--1); */
+  border: none;
+  padding: 0.6rem 0.5rem;
+  border-radius: 0.3rem;
+  cursor: pointer;
+  transition: all .05s linear;
+  color: var(--light--brand--1);
+}
+.button:hover,
+.button:active {
+    opacity: .9;
+}
+.button:active{
+    outline: 3px solid var(--dark--brand--4);
+}

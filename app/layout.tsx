@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import localFont from 'next/font/local'
+import localFont from "next/font/local";
 import Navbar from "./_components/Navbar";
 
 // const geistSans = Geist({
@@ -9,25 +9,21 @@ import Navbar from "./_components/Navbar";
 // });
 
 const Inter = localFont({
-  src:'../public/fonts/Inter-Regular.woff2',
-  variable:'--inter',
-  
-})
+  src: "../public/fonts/Inter-Regular.woff2",
+  variable: "--inter",
+});
 export const metadata: Metadata = {
   title: "Issue Tracker",
   description: "Issue tracker for best user experience",
 };
 interface Props {
-  children: React.ReactNode
+  children: React.ReactNode;
 }
 
-
-function RootLayout({children}:Props) {
-    return (
+function RootLayout({ children }: Props) {
+  return (
     <html lang="en">
-      <body
-        className={Inter.className}
-      >
+      <body className={Inter.className}>
         <Navbar />
         {children}
       </body>
@@ -35,8 +31,4 @@ function RootLayout({children}:Props) {
   );
 }
 
-export default RootLayout
-
-
-
-
+export default RootLayout;
