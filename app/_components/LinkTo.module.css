@@ -1,0 +1,16 @@
+.Link {
+  background-color: var(--primary--color);
+  border: none;
+  padding: 0.5rem 0.5rem;
+  border-radius: 0.3rem;
+  transition: all .05s linear;
+  color: var(--light--brand--1);
+  display: inline-block;
+  font-size: small;
+  min-width: 8rem;
+}
+.Link:hover,
+.Link:active {
+    opacity: .9;
+}
+

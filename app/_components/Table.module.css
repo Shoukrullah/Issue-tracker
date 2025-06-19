@@ -1,0 +1,44 @@
+.tableContainer {
+  border-collapse: collapse;
+  border: 1px solid var(--dark--brand--4);
+  width: 100%;
+  text-align: left;
+  margin-top: 1rem;
+  border-radius: 1rem;
+  z-index: 9999;
+}
+.tableContainer thead {
+  color: var(--dark--brand--2);
+}
+
+.tableContainer thead tr th {
+  background-color: #edf2f7;
+  padding: 0.7rem 0.5rem;
+  font-size: 1.5rem;
+}
+.tableContainer tbody tr td {
+  padding: 0.9rem 0.5rem;
+  color: var(--dark--brand--2);
+  border-bottom: 1px solid var(--dark--brand--4);
+  font-size: 1.4rem;
+}
+.tableContainer tbody tr {
+  position: relative;
+  z-index: 999999;
+}
+
+.tableContainer tbody tr span {
+  background-color: #ebf8ff;
+  color: var(--primary--color);
+  border-radius: 0.2rem;
+  padding: 0.2rem 0.5rem;
+  font-size: 1.3rem;
+}
+.tableContainer tbody tr .Open span {
+  background-color: #fff5f5;
+  color: rgb(199, 26, 26);
+}
+.tableContainer tbody tr .Closed span {
+  background-color: #f0fff4;
+  color: var(--green--brand--1);
+}

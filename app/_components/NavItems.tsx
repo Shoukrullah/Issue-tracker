@@ -14,7 +14,9 @@ function NavItems() {
             {
               <Link
                 href={nav.href}
-                className={`${pathName === nav.href ? "active-link" : ""}`}
+                className={`${pathName === nav.href ? "active-link" : ""} ${
+                  pathName.includes(nav.href) ? "active-link" : ""
+                }`}
               >
                 {nav.label}
               </Link>

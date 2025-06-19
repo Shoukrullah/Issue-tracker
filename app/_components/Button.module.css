@@ -8,11 +8,23 @@
   cursor: pointer;
   transition: all .05s linear;
   color: var(--light--brand--1);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
 }
 .button:hover,
 .button:active {
     opacity: .9;
 }
 .button:active{
-    outline: 3px solid var(--dark--brand--4);
+    outline: 3px sol
+    id var(--dark--brand--4);
+}
+.isSubmitting {
+  color: var(--dark--brand--1);
+  background-color: var(--light--brand--1);
+  text-align: left;
+  min-width : 117.448px;
+
 }

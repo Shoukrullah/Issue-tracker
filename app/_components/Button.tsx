@@ -1,14 +1,30 @@
-import styles from './Button.module.css'
+'use client'
+import { CSSProperties } from "react";
+import styles from "./Button.module.css";
+import Spinner from "./Spinner";
 interface Props {
-    children : React.ReactNode
-    type?:  "submit" | "reset" | 'button'
-    disabled?: boolean
+  children: React.ReactNode;
+  type?: "submit" | "reset" | "button";
+  isSubmitting?: boolean;
+  height?: number;
+  onClick?: ()=> void;
+}
+function Button({ children, type = "button", isSubmitting,height=0, onClick}: Props) {
+  const newStyles:CSSProperties = {
+    marginTop: height + 'px'
+  }
+  return (
+    <button
+    onClick={onClick}
+      style={newStyles}
+      type={type}
+      disabled={isSubmitting}
+      className={`${styles.button} ${isSubmitting ? styles.isSubmitting : ""}`}
+    >
+      {children}
+      {isSubmitting && <Spinner width={20} height={20}  /> }
+    </button>
+  );
 }
 
-function Button({children,type= 'button',disabled}:Props ) {
-    return (
-        <button type={type} disabled={disabled} className={styles.button}>{children}</button>
-    )
-}
-
-export default Button
+export default Button;

@@ -1,0 +1,52 @@
+.SkeltonTable {
+  border-collapse: collapse;
+  border: 1px solid var(--dark--brand--4);
+  width: 100%;
+  text-align: left;
+  margin-top: 1rem;
+  border-radius: 1rem;
+  z-index: 9999;
+}
+.SkeltonTable thead {
+  color: var(--dark--brand--2);
+}
+
+.SkeltonTable thead tr th {
+  background-color: #edf2f7;
+  padding: 0.7rem 0.5rem;
+  font-size: 1.5rem;
+}
+.SkeltonTable tbody tr td {
+  padding: 1.8rem 0.5rem;
+  color: var(--dark--brand--2);
+  border-bottom: 1px solid var(--dark--brand--4);
+  font-size: 1.4rem;
+  position: relative;
+}
+/* .tableContainer tbody tr span {
+  background-color: #ebf8ff;
+  color: var(--primary--color);
+  border-radius: 0.2rem;
+  padding: 0.2rem 0.5rem;
+  font-size: 1.3rem;
+} */
+ .SkeltonTable tbody tr td::after {
+     content: '';
+    position: absolute;
+    width: 90%;
+    height: 1.1rem;
+    background-color: rgba(211, 211, 211, 0.708);
+    top: 50%;
+    bottom: 50%;
+    border-radius: .4rem;
+    animation: skeleton 1.1s infinite alternate-reverse linear ;
+    transform: translateY(-50%);
+ }
+ @keyframes skeleton {
+  0% {
+    background-color: rgba(211, 211, 211, 0.708);
+  }
+  100% {
+    background-color: rgba(211, 211, 211, 0.418);
+  }
+}
