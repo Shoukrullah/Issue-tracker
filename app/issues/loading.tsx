@@ -1,4 +1,4 @@
-import TableSkelton from "../_components/TableSkelton"
+import TableSkelton from "../_components/Skeletons/TableSkelton"
 
 function loading() {
     return (

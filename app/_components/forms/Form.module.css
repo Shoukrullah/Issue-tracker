@@ -1,6 +1,4 @@
 .formContainer {
-  /* background-color: lightblue; */
-  /* padding: 1rem; */
   margin-top: 3rem;
 }
 
@@ -22,11 +20,6 @@
 .formContainer .inputs:focus {
   border-color: var(--dark--brand--2);
 }
-
-
-/* .isSubmitting {
-
-} */
 .error {
   border-color: var(--error--brand--1) !important;
 } 

@@ -1,11 +1,6 @@
-import Form from '@/app/_components/Form';
-import styles from './page.module.css'
-
-
+import Form from "@/app/_components/forms/Form";
 function NewIssue() {
-  return (
-    <Form />
-  );
+  return <Form />;
 }
 
 export default NewIssue;

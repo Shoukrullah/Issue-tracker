@@ -1,7 +1,6 @@
 import { prisma } from "@/prisma/clientPrisma";
 import LinkTo from "../_components/LinkTo";
-import TableSkelton from "../_components/TableSkelton";
-import Table from "../_components/Table";
+import Table from "../_components/forms/Table";
 
 async function IssuePage() {
   const req = await prisma.issue.findMany();

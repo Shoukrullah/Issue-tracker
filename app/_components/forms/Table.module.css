@@ -22,23 +22,9 @@
   border-bottom: 1px solid var(--dark--brand--4);
   font-size: 1.4rem;
 }
-.tableContainer tbody tr {
-  position: relative;
-  z-index: 999999;
-}
-
-.tableContainer tbody tr span {
-  background-color: #ebf8ff;
-  color: var(--primary--color);
-  border-radius: 0.2rem;
-  padding: 0.2rem 0.5rem;
-  font-size: 1.3rem;
-}
-.tableContainer tbody tr .Open span {
-  background-color: #fff5f5;
-  color: rgb(199, 26, 26);
-}
-.tableContainer tbody tr .Closed span {
-  background-color: #f0fff4;
-  color: var(--green--brand--1);
+.titleActive a:hover {
+  text-decoration: underline var(--dark--brand--4);
+  text-underline-offset: 2px;
+  color: var(--dark--brand--1);
+  transition: color 0.11s linear;
 }

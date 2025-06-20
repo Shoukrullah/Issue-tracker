@@ -1,0 +1,18 @@
+.IssueDetailsContainer {
+    margin-top: 1rem;
+}
+
+.IssueDetailsContainer div {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin: 0.2rem 0;
+}
+.IssueDetailsContainer > p  {
+    border: 1px solid var(--dark--brand--4);
+    padding: 1rem .9rem;
+    font-size: small;
+    border-radius: .7rem;
+    width: 50%;
+    min-height: 12rem;
+}

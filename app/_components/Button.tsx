@@ -1,7 +1,7 @@
 'use client'
 import { CSSProperties } from "react";
 import styles from "./Button.module.css";
-import Spinner from "./Spinner";
+import Spinner from "./Spinners/Spinner";
 interface Props {
   children: React.ReactNode;
   type?: "submit" | "reset" | "button";

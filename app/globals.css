@@ -75,3 +75,6 @@ a {
 .active-link {
   color: var(--dark--brand--1);
 }
+.marginFormContainer {
+  margin-top: 3rem;
+}

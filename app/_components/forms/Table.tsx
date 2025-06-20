@@ -1,14 +1,15 @@
 "use client";
-import { Issue } from "../generated/prisma";
+import { Issue } from "../../generated/prisma";
 import styles from "./Table.module.css";
-import Tbody from "./Tbody";
+import Tbody from "../forms/Tbody";
 
 interface Props {
   issuesData: Issue[];
 }
 
 function Table({ issuesData }: Props) {
- 
+  if (!issuesData) return;
+
   return (
     <div className={styles.tableParent}>
       <table className={styles.tableContainer}>

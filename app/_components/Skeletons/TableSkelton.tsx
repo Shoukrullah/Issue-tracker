@@ -6,7 +6,7 @@ function TableSkelton({ reqNum }: { reqNum: number }) {
   );
 
   return (
-    <table className={styles.SkeltonTable}>
+    <table className={`${styles.SkeltonTable}`}>
       <thead>
         <tr>
           <th>Issue</th>
