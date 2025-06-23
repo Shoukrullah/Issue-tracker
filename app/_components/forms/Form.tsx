@@ -4,14 +4,21 @@ import axios, { AxiosError } from "axios";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { z } from "zod";
+import { date, z } from "zod";
 import issueSchema from "@/app/lib/issueSchema";
 import Button from "../Button";
 import ErrorMessage from "../ErrorMessage";
 import styles from "./Form.module.css";
+import { Issue } from "@/app/generated/prisma";
+import { FaPencilAlt } from "react-icons/fa";
+import { AiOutlineSend } from "react-icons/ai";
+
+interface Props {
+  issueForEdit?: Issue;
+}
 
 type FormShape = z.infer<typeof issueSchema>;
-function Form() {
+function Form({ issueForEdit }: Props) {
   const [isError, setError] = useState("");
   const router = useRouter();
   const {
@@ -21,18 +28,31 @@ function Form() {
   } = useForm<FormShape>({
     resolver: zodResolver(issueSchema),
     mode: "onChange",
+    defaultValues: {
+      title: issueForEdit?.title,
+      description: issueForEdit?.description,
+    },
   });
 
   const onSubmit = async (data: FormShape) => {
+    const isEqual =
+      data.title === issueForEdit?.title &&
+      data.description === issueForEdit.description;
     try {
-      await axios
-        .post<FormShape>("/api/issues", data)
-        .catch((err) => setError(err));
+      if (issueForEdit) {
+        if (isEqual) return;
+        await axios
+          .patch(`/api/issues/${issueForEdit?.id}`, data)
+          .catch((err) => setError((err as AxiosError).message));
+      } else await axios.post<FormShape>("/api/issues", data);
       router.push("/issues");
+      router.refresh()
     } catch (error) {
       setError((error as AxiosError).message);
     }
   };
+  // const submitMyData = issueForEdit?.id ? handleSubmit(onUpdate) : handleSubmit(onSubmit)
+
   return (
     <form
       className={`${styles.formContainer} max-width`}
@@ -71,10 +91,15 @@ function Form() {
         {/* {errors.description && <p>{errors.description.message}</p>} */}
       </div>
       <Button isSubmitting={isSubmitting} type="submit">
-        {isSubmitting ? "Submitting..." : "Submit New Issue"}
+        {issueForEdit
+          ? isSubmitting
+            ? "Updating"
+            : "Update the Issue"
+          : isSubmitting
+          ? "Submitting..."
+          : " Submit New Issue"}
       </Button>
     </form>
   );
 }
-
 export default Form;

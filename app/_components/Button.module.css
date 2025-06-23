@@ -24,7 +24,7 @@
 .isSubmitting {
   color: var(--dark--brand--1);
   background-color: var(--light--brand--1);
-  text-align: left;
-  min-width : 117.448px;
+  text-align: center;
+  /* width : 117.448px; */
 
 }

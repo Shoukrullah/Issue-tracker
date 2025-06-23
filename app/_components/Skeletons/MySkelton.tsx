@@ -7,6 +7,7 @@ interface Props {
   count?: number;
   borderRadius?: number;
   marginBottom?: number;
+  marginTop?:number
 }
 
 function MySkelton({
@@ -16,6 +17,7 @@ function MySkelton({
   count = 1,
   borderRadius = 0,
   marginBottom = 0,
+  marginTop = 0
 }: Props) {
   const skeletonCount = Array.from({ length: count }, (_, i) => i + 1);
 
@@ -25,6 +27,7 @@ function MySkelton({
     width,
     borderRadius: borderRadius + "px",
     marginBottom,
+    marginTop
   };
   return (
     <>

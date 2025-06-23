@@ -30,18 +30,17 @@ TYPOGRAPHY SYSTEM
   box-sizing: border-box;
 }
 :root {
-  --primary--color: #4C51BF
-;
+  --primary--color: #4c51bf;
   --secondary--color: ;
   --ternary--color: ;
   --dark--brand--1: #030712;
-  --dark--brand--2: #2D3748;
-  --dark--brand--3: #4A5568;
+  --dark--brand--2: #2d3748;
+  --dark--brand--3: #4a5568;
   --dark--brand--4: #e5e7eb;
-  --light--brand--1:#ececec;
-  --error--brand--1: #C53030;
-  --error--brand--2: #FED7D7;
-  --green--brand--1:#38A169
+  --light--brand--1: #ececec;
+  --error--brand--1: #c53030;
+  --error--brand--2: #fed7d7;
+  --green--brand--1: #38a169;
 }
 html {
   font-size: 62.5%;

@@ -8,10 +8,10 @@ interface Props {
 }
 
 function Table({ issuesData }: Props) {
-  if (!issuesData) return;
+  if (!issuesData.length) return;
 
   return (
-    <div className={styles.tableParent}>
+    <div className={`${styles.tableParent} max-width`}>
       <table className={styles.tableContainer}>
         <thead>
           <tr>
