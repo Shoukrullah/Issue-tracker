@@ -6,7 +6,7 @@ import delay from "delay";
 
 async function IssuePage() {
   const req = await prisma.issue.findMany();
-  await delay(3000)
+  // await delay(3000)
 
   return (
     <div className={`max-width`}>

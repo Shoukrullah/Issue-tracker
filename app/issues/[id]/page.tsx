@@ -24,10 +24,10 @@ async function IssuePageDetails({ params: { id },searchParams}: Props) {
   // await delay(4000);
   return (
     <>
-    { searchParams.delete && <ModalWindow id={parseInt(id)} /> }
+    { searchParams.delete ==='isAccepted' && <ModalWindow id={parseInt(id)} /> }
     <div className={`${styles.IssueDetailsContainer} max-width`}>
       <IssueDetailOfEachPerson result={result} />
-      <EditButtons result={result} />
+      <EditButtons deleting={searchParams.delete === 'deleting'} result={result} />
     </div>
     </>
   );

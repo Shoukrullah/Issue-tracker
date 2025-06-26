@@ -6,16 +6,17 @@ import DeleteIssueButton from "./DeleteIssueButton";
 
 interface Props {
   result: Issue;
+  deleting: boolean
 }
 
-function EditButtons({ result }: Props) {
+function EditButtons({ result,deleting }: Props) {
   return (
     <div>
       <LinkTo href={`/issues/${result.id}/edit`} width="12rem" marginTop={10}>
         <RxPencil2 className={styles.pencilSVG} />
         Edit issue
       </LinkTo>
-      <DeleteIssueButton />
+      <DeleteIssueButton deleting={deleting} />
     </div>
   );
 }

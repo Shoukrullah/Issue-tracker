@@ -24,6 +24,7 @@
   margin-top: 1rem;
   padding: 0;
   background-color: var(--error--brand--1);
+  height: 2.8rem;
 
   
 }
@@ -31,5 +32,9 @@
   position: relative;
   left: .6rem;
   top: -.1rem;
-  height: 2.8rem;
+  height: 2.8rem !important;
+}
+.deleting {
+background-color: var(--light--brand--1);
+color: var(--dark--brand--1);
 }
