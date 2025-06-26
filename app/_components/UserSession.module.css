@@ -1,0 +1,45 @@
+.userSessionContainer {
+    position: relative;
+    background-color: var(--green--brand--2);
+    width: 3rem;
+    height: 3rem;
+    border-radius: 100%;
+}
+.userSessionContainer:hover {
+
+
+}
+.activeUserSession {
+    background-color: #68D391;
+}
+.userFirstLetterPara {
+    width: 100%;
+    /* background-color: red; */
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+
+}
+.dropDownUnderContainer {
+    content: '';
+    position: absolute;
+    top: 5rem;
+    font-size: small;
+    border-radius: .5rem;
+    right: 0.5rem;
+    /* background-color: lightgray; */
+    box-shadow: -1px 1px 4px 1px #00000020;
+    padding: .7rem;
+    /* width: 20rem; */
+
+
+}
+.dropDownUnderContainer p {
+    padding: 0 1rem;
+    font-size: 1.2rem;
+}
+.dropDownUnderContainer div {
+    margin-top: .7rem;
+}

@@ -5,6 +5,7 @@ import navigationItems from "../lib/navigation";
 import { usePathname } from "next/navigation";
 function NavItems() {
   const pathName = usePathname();
+  
   return (
     <nav>
       <ul>
@@ -22,8 +23,6 @@ function NavItems() {
             }
           </li>
         ))}
-        <li>
-        </li>
       </ul>
     </nav>
   );

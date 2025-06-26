@@ -1,6 +1,11 @@
 .borderBottom {
     border-bottom: 1px solid var(--dark--brand--4);
 }
+.navbarWrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 .NavbarContainer {
     display: flex;
     gap: 3rem;

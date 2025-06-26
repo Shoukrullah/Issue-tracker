@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import localFont from "next/font/local";
 import Navbar from "./_components/Navbar";
+import AuthProvider from "./auth/Provider";
 
 // const geistSans = Geist({
 //   variable: "--font-geist-sans",
@@ -24,8 +25,10 @@ function RootLayout({ children }: Props) {
   return (
     <html lang="en">
       <body className={Inter.className}>
-        <Navbar />
-        {children}
+        <AuthProvider>
+          <Navbar />
+          {children}
+        </AuthProvider>
       </body>
     </html>
   );
