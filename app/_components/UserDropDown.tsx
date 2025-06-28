@@ -1,20 +1,26 @@
-'use client'
+"use client";
+import { useSession } from "next-auth/react";
 import LinkTo from "./LinkTo";
-import MySkelton from "./Skeletons/MySkelton";
 import styles from "./UserSession.module.css";
-import {signIn,signOut,useSession} from 'next-auth/react'
+import { usePathname } from "next/navigation";
 
 function UserDropDown() {
-    const {data,status} = useSession()
-    return (
-        <div className={styles.dropDownUnderContainer}>
-            <p>{data?.user?.email}</p>
-            <div>
-                {status === 'authenticated' && <LinkTo href="/api/auth/signout" width="100%">Log Out</LinkTo>}
-            </div>
-        </div>
-    )
+  const { data, status } = useSession();
+   const pathName = usePathname();
+    const id = pathName.split('/').pop();
+    const hasID = !!id && !isNaN(Number(id)) && pathName.includes('issues');
+  return (
+    <div className={`${styles.dropDownUnderContainer} ${hasID ? styles.ChangeBG: ''}`}>
+      <p>{data?.user?.email}</p>
+      <div>
+        {status === "authenticated" && (
+          <LinkTo href="/api/auth/signout" width="100%">
+            Log Out
+          </LinkTo>
+        )}
+      </div>
+    </div>
+  );
 }
 
-export default UserDropDown
-
+export default UserDropDown;

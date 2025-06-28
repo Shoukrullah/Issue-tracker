@@ -5,6 +5,7 @@ import MySkelton from "./Skeletons/MySkelton";
 import UserDropDown from "./UserDropDown";
 import styles from "./UserSession.module.css";
 import LinkTo from "./LinkTo";
+import { usePathname } from "next/navigation";
 
 function UserSession() {
   const [isClicked, setClicked] = useState(false);
@@ -14,18 +15,17 @@ function UserSession() {
   useEffect(() => {
     const handelClick = (e: MouseEvent) => {
       if (!ref.current?.contains(e.target as Node)) {
-        setClicked((pre) => !pre);
+        setClicked(false);
       }
     };
     document.addEventListener("click", handelClick);
     return () => document.removeEventListener("click", handelClick);
   }, [isClicked]);
+
   if (status === "loading")
     return <MySkelton width="3rem" height="3rem" borderRadius={50} />;
-  if(status === "unauthenticated") return <div>
-    <LinkTo href="/api/auth/signin" width="100%">Sign In</LinkTo>
-  </div>
-
+  if (status === "unauthenticated")
+    return <LinkTo href="/api/auth/signin">Log in</LinkTo>;
   return (
     <div
       ref={ref}
@@ -34,7 +34,7 @@ function UserSession() {
       }`}
       onClick={() => setClicked((pre) => !pre)}
     >
-      <p className={styles.userFirstLetterPara}>
+      <p className={styles.userFirstLetterPara} >
         {data?.user?.name?.at(0)?.toUpperCase()}
       </p>
       {isClicked && <UserDropDown />}

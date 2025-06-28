@@ -1,9 +1,9 @@
-import NextAuth from "next-auth";
+import NextAuth, { AuthOptions } from "next-auth";
 import GoogleProvider from "next-auth/providers/google";
 import { PrismaAdapter } from "@next-auth/prisma-adapter";
-import {prisma} from '@/prisma/clientPrisma'
+import { prisma } from "@/prisma/clientPrisma";
 
-const handler = NextAuth({
+export const authOptions: AuthOptions = {
   debug: true,
   adapter: PrismaAdapter(prisma),
   providers: [
@@ -15,6 +15,8 @@ const handler = NextAuth({
   session: {
     strategy: "jwt",
   },
-});
+};
+
+const handler = NextAuth(authOptions);
 
 export { handler as GET, handler as POST };
