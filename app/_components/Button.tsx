@@ -8,10 +8,14 @@ interface Props {
   isSubmitting?: boolean;
   height?: number;
   onClick?: ()=> void;
+  width?: string;
+  justifyContent?: 'flex-start' | 'center' | 'flex-end'
 }
-function Button({ children, type = "button", isSubmitting,height=0, onClick}: Props) {
+function Button({ children, type = "button", isSubmitting,height=0, onClick,width,justifyContent}: Props) {
   const newStyles:CSSProperties = {
-    marginTop: height + 'px'
+    marginTop: height + 'px',
+    width,
+    justifyContent
   }
   return (
     <button
