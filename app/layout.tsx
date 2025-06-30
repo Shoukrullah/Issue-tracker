@@ -3,6 +3,8 @@ import "./globals.css";
 import localFont from "next/font/local";
 import Navbar from "./_components/Navbar";
 import AuthProvider from "./auth/Provider";
+import { QueryClient } from "@tanstack/react-query";
+import ReactQueryProvider from "./_components/ReactQueryProvider";
 
 // const geistSans = Geist({
 //   variable: "--font-geist-sans",
@@ -20,15 +22,18 @@ export const metadata: Metadata = {
 interface Props {
   children: React.ReactNode;
 }
+const queryClient = new QueryClient();
 
 function RootLayout({ children }: Props) {
   return (
     <html lang="en">
       <body className={Inter.className}>
-        <AuthProvider>
-          <Navbar />
-          {children}
-        </AuthProvider>
+        <ReactQueryProvider>
+          <AuthProvider>
+            <Navbar />
+            {children}
+          </AuthProvider>
+        </ReactQueryProvider>
       </body>
     </html>
   );

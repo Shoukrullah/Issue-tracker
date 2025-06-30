@@ -1,5 +1,5 @@
 .IssueDetailsContainer {
-  margin-top: 1rem;
+  margin-top: 3rem;
   /* background-color: lightblue; */
   display: grid;
   grid-template-columns: 1fr 20rem;
@@ -32,4 +32,7 @@
 .pencilSVG {
   position: relative;
   bottom: 0.1rem;
+}
+.ButtonContainer {
+  justify-self: end;
 }

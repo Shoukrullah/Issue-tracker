@@ -1,17 +1,15 @@
 "use client";
+import { Issue } from "@/app/generated/prisma";
+import issueSchema from "@/app/lib/issueSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import axios, { AxiosError } from "axios";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { date, z } from "zod";
-import issueSchema from "@/app/lib/issueSchema";
+import { z } from "zod";
 import Button from "../Button";
 import ErrorMessage from "../ErrorMessage";
 import styles from "./Form.module.css";
-import { Issue } from "@/app/generated/prisma";
-import { FaPencilAlt } from "react-icons/fa";
-import { AiOutlineSend } from "react-icons/ai";
 
 interface Props {
   issueForEdit?: Issue;

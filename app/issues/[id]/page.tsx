@@ -32,12 +32,10 @@ async function IssuePageDetails({ params: { id }, searchParams }: Props) {
       )}
       <div className={`${styles.IssueDetailsContainer} max-width`}>
         <IssueDetailOfEachPerson result={result} />
-        {session?.user && (
-          <EditButtons
-            deleting={searchParams.delete === "deleting"}
-            result={result}
-          />
-        )}
+        <EditButtons
+          deleting={searchParams.delete === "deleting"}
+          result={result}
+        />
       </div>
     </>
   );

@@ -1,0 +1,81 @@
+.AssigneeSelectContainer {
+    font-size: small;
+    width: 12rem;
+    background-color: transparent;
+    height: 2.8rem;
+    position: relative;
+    border: 0;
+}
+
+.AssigneeSelectContainer div:first-child {
+    display: flex;
+    border: 1px solid gray;
+    border-radius: .3rem;
+
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    padding: .5rem;
+    cursor: pointer;
+    width: max-content;
+    min-width: 100%;
+    gap: 1rem;
+    content: '';
+    position: absolute;
+    right: 0;
+}
+
+.AssigneeSelectContainer div:first-child svg {
+    width: 1.4rem;
+    height: 1.4rem;
+}
+.AssigneeSelectContainer div:nth-child(2) {
+    content: '';
+    position: absolute;
+    white-space: nowrap;
+    padding: .7rem .5rem;
+    z-index: 999999;
+    border-radius: .4rem;
+    top: -3rem;
+    right: .2rem;
+    width: 20rem;  
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: transform 4s linear;
+    background-color: white;
+    box-shadow: 0 0 5px 5px rgba(0, 0, 0, 0.041);
+}
+.AssigneeSelectContainer div:nth-child(2) p {
+    text-align: center;
+    margin-bottom: .5rem;
+    padding-bottom: .3rem;
+    font-size: smaller;
+    color: var(--dark--brand--3);
+    border-bottom: 1px solid var(--green--brand--1);
+    width: 100%;
+}
+.AssigneeSelectContainer div:nth-child(2) ul {
+    width: 100%;
+}
+.rotate {
+    transition: transform .15s linear;
+    transform: rotate(180deg);
+}
+.comeBack {
+    transform: rotate(0deg);
+    transition: transform .2s ease-out;
+
+}
+
+.AssigneeSelectContainer div:nth-child(2) button {
+    color: var(--dark--brand--1);
+    /* font-size: medium; */
+}
+.AssigneeSelectContainer div:nth-child(2) button:hover {
+    background-color: var(--green--brand--2) !important;
+    /* color: var(--light--brand--1); */
+    
+}

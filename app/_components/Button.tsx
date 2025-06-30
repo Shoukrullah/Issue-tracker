@@ -10,19 +10,22 @@ interface Props {
   onClick?: ()=> void;
   width?: string;
   justifyContent?: 'flex-start' | 'center' | 'flex-end'
+  bgColor?: string
+  disabled?: boolean
 }
-function Button({ children, type = "button", isSubmitting,height=0, onClick,width,justifyContent}: Props) {
+function Button({ children, type = "button", isSubmitting,height=0, onClick,width,justifyContent,bgColor,disabled}: Props) {
   const newStyles:CSSProperties = {
     marginTop: height + 'px',
     width,
-    justifyContent
+    justifyContent,
+    backgroundColor:bgColor
   }
   return (
     <button
     onClick={onClick}
       style={newStyles}
       type={type}
-      disabled={isSubmitting}
+      disabled={isSubmitting || disabled}
       className={`${styles.button} ${isSubmitting ? styles.isSubmitting : ""}`}
     >
       {children}
