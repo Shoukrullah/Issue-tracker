@@ -6,18 +6,18 @@ interface Props {
   children: React.ReactNode;
   href: string;
   marginTop?: number;
-  width?: string
-  bgColor?: string
+  width?: string;
+  bgColor?: string;
 }
 
-function LinkTo({ children, href, marginTop,width,bgColor }: Props) {
+function LinkTo({ children, href, marginTop, width, bgColor }: Props) {
   const newStyles: CSSProperties = {
     marginTop: marginTop + "px",
-    width,    
-    backgroundColor: bgColor
+    width,
+    backgroundColor: bgColor,
   };
   return (
-    <Link href={href} className={styles.Link}  style={newStyles}>
+    <Link href={href} className={styles.Link} style={newStyles}>
       {children}
     </Link>
   );

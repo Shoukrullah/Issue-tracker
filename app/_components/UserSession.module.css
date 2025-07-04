@@ -23,6 +23,7 @@
 .dropDownUnderContainer {
   content: "";
   position: absolute;
+  background-color: white;
   top: 5rem;
   font-size: small;
   border-radius: 0.5rem;

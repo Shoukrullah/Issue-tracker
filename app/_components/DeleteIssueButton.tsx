@@ -2,22 +2,23 @@
 import { RiDeleteBin5Line } from "react-icons/ri";
 import styles from "./LinkTo.module.css";
 
-import SetURL from "../hooks/setURL";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
 
 function DeleteIssueButton({ deleting }: { deleting: boolean }) {
-  const handelDelete = SetURL("delete", "isAccepted");
+  const pathName = usePathname();
+  console.log(pathName);
   return (
     <div>
-      <button
-      disabled={deleting}
-        onClick={() => handelDelete()}
+      <Link
+        href={`${pathName}?delete=isAccepted`}
         className={`${styles.Link} ${styles.deleteIssueButton} ${
           deleting ? styles.deleting : ""
         }`}
       >
         {!deleting && <RiDeleteBin5Line />}
         {!deleting ? "Delete Issue" : "Deleting..."}
-      </button>
+      </Link>
     </div>
   );
 }

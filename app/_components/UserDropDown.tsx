@@ -1,9 +1,8 @@
 "use client";
 import { signOut, useSession } from "next-auth/react";
-import LinkTo from "./LinkTo";
-import styles from "./UserSession.module.css";
 import { usePathname } from "next/navigation";
 import Button from "./Button";
+import styles from "./UserSession.module.css";
 
 function UserDropDown() {
   const { data, status } = useSession();

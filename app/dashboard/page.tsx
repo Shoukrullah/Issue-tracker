@@ -1,7 +1,8 @@
+import Pagination from "../_components/pagination/Pagination"
+
 function Dashboard() {
     return (
-        <div>
-            i ma Dashboard
+        <div className="max-width">
         </div>
     )
 }
