@@ -10,13 +10,12 @@ import styles from "./AssigneeSelect.module.css";
 import Button from "./Button";
 import MySkelton from "./Skeletons/MySkelton";
 
-
 function AssigneeSelect({ result }: { result: Issue }) {
   const { data, isError, isLoading } = useUsers();
   const [isOpen, setOpen] = useState(false);
   const [isAssigned, setAssigned] = useState(false);
-  const [isChanging,setChanging] = useState(false);
-  const router = useRouter()
+  const [isChanging, setChanging] = useState(false);
+  const router = useRouter();
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     document.addEventListener("click", (e) => {
@@ -25,14 +24,14 @@ function AssigneeSelect({ result }: { result: Issue }) {
       }
     });
   }, [isOpen]);
-  const users = data?.find((p) => p.id === result.assignedToUserID) || null;
+  const users = data?.find((user) => user.id === result.assignedToUserID) || null;
 
-  useEffect(()=> {
-    if(users) setAssigned(true);
+  useEffect(() => {
+    if (users) setAssigned(true);
     else {
-      setAssigned(false)
+      setAssigned(false);
     }
-  },[isAssigned, users])
+  }, [isAssigned, users]);
 
   if (isLoading)
     return (
@@ -43,7 +42,6 @@ function AssigneeSelect({ result }: { result: Issue }) {
 
   if (isError) return;
 
-    
   return (
     <div
       ref={ref}
@@ -60,26 +58,25 @@ function AssigneeSelect({ result }: { result: Issue }) {
       </div>
       {isOpen && (
         <div>
-          <p>{isChanging ? 'Assigning...': 'Suggestions'}</p>
+          <p>{isChanging ? "Assigning..." : "Suggestions"}</p>
           <ul>
             {data?.map((user) => (
               <li key={user.id}>
                 <Button
-                
                   justifyContent="center"
                   bgColor="transparent"
                   width="100%"
                   disabled={!isAssigned}
                   onClick={async () => {
                     try {
-                      setChanging(true)
+                      setChanging(true);
                       await axios.patch(`/api/issues/${result.id}`, {
                         assignedToUserId: null,
                       });
                       setOpen(false);
-                      setAssigned(false );
+                      setAssigned(false);
                       setChanging(false);
-                      router.refresh()
+                      router.refresh();
                     } catch (error) {
                       console.log(error);
                     }
@@ -94,18 +91,16 @@ function AssigneeSelect({ result }: { result: Issue }) {
                   bgColor="transparent"
                   width="100%"
                   disabled={isAssigned}
-
                   onClick={async () => {
                     try {
-                      setChanging(true)
+                      setChanging(true);
                       await axios.patch(`/api/issues/${result.id}`, {
                         assignedToUserId: user.id,
                       });
                       setOpen(false);
                       setAssigned(true);
                       setChanging(false);
-                      router.refresh()
-
+                      router.refresh();
                     } catch (error) {
                       console.log(error);
                     }

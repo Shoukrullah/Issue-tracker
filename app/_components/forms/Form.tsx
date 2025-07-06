@@ -44,7 +44,7 @@ function Form({ issueForEdit }: Props) {
           .catch((err) => setError((err as AxiosError).message));
       } else await axios.post<FormShape>("/api/issues", data);
       router.push("/issues");
-      router.refresh()
+      router.refresh();
     } catch (error) {
       setError((error as AxiosError).message);
     }

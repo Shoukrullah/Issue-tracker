@@ -5,7 +5,6 @@ import MySkelton from "./Skeletons/MySkelton";
 import UserDropDown from "./UserDropDown";
 import styles from "./UserSession.module.css";
 import LinkTo from "./LinkTo";
-import { usePathname } from "next/navigation";
 
 function UserSession() {
   const [isClicked, setClicked] = useState(false);

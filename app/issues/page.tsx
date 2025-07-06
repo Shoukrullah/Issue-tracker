@@ -9,6 +9,7 @@ import filterData from "../lib/filteringData";
 import tableHeadings from "../lib/tableHeadings";
 import { SearchParamsIssuePage } from "../lib";
 import Pagination from "../_components/pagination/Pagination";
+import delay from "delay";
 
 const LIMIT = 10;
 const validOrderBy = tableHeadings.map((head) => head.value);
@@ -44,6 +45,8 @@ async function IssuePage({ searchParams }: SearchParamsIssuePage) {
   ]);
 
   const totalPages = Math.ceil(totalCount / LIMIT);
+
+  await delay(4000)
 
   return (
     <div className="max-width">
