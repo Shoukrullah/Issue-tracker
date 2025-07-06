@@ -1,5 +1,5 @@
 .latestIssuesContainer {
-    margin-top: 3rem;
+    margin-top: 2rem;
     padding: 1.5rem;
     border-radius: .5rem;
     border: 1px solid var(--dark--brand--4);
@@ -10,11 +10,10 @@
     padding-bottom: .7rem;
 }
 .latestIssuesContainer > div {
-    /* background-color: gray; */
     padding: .5rem 1rem;
 }
 .eachIssueContainer {
-    padding: .6rem 1rem;
+    padding: 1.3rem 1rem;
     display: flex;
     justify-content: space-between;
     border-bottom: 1px solid var(--dark--brand--4);

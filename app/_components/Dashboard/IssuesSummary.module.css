@@ -1,0 +1,17 @@
+.eachSummaryContainer {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 2.4rem;
+
+}
+.eachSummaryContainer > div {
+    border: 1px solid var(--dark--brand--4);
+    padding: 1rem 1.3rem;
+    border-radius: .5rem;
+    font-size: 1.4rem;
+} 
+.eachSummaryContainer > div p:nth-child(2) {
+    font-weight: bold;
+    padding-top: .5rem;
+    font-size: large;
+}

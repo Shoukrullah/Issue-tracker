@@ -3,7 +3,7 @@ import styles from "./LatestIssues.module.css";
 import EachIssue from "./EachIssue";
 
 async function LatestIssues() {
-  const limit = 5;
+  const limit = 4;
   const latestIssues = await prisma.issue.findMany({
     orderBy: { createdAt: "desc" },
     take: limit,
