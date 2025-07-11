@@ -63,7 +63,8 @@ function DropDownStructure({ options, heightForButton = "1rem" }: Props) {
       >
         {searchParams.get("status")
           ? validation.includes(searchParams.get("status")!)
-            ? searchParams.get("status")
+            ? (searchParams.get("status")?.charAt(0) as string) +
+              searchParams.get("status")?.slice(1).toLowerCase().replace('_',' ')
             : "Filter by status..."
           : selectedItem
           ? selectedItem

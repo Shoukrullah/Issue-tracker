@@ -13,7 +13,7 @@
 .inputs {
   border: 1px solid var(--dark--brand--4);
   padding: 0.6rem;
-  width: 50%;
+  width: 100%;
   border-radius: 0.3rem;
   outline: none;
 }
@@ -25,4 +25,10 @@
 } 
 .green {
   border-color: var(--green--brand--1) !important;
+}
+
+@media screen and (min-width:768px) {
+  .inputs {
+    width: 50%;
+  }
 }

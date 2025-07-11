@@ -8,6 +8,8 @@ interface Props {
   borderRadius?: number;
   marginBottom?: number;
   marginTop?:number
+  marginRight?: string;
+  display?: 'inline-block' | 'block' ,
 }
 
 function MySkelton({
@@ -17,7 +19,9 @@ function MySkelton({
   count = 1,
   borderRadius = 0,
   marginBottom = 0,
-  marginTop = 0
+  marginTop = 0,
+  marginRight,
+  display = 'block',
 }: Props) {
   const skeletonCount = Array.from({ length: count }, (_, i) => i + 1);
 
@@ -27,7 +31,10 @@ function MySkelton({
     width,
     borderRadius: borderRadius + "px",
     marginBottom,
-    marginTop
+    marginTop,
+    marginRight,
+    display,
+    
   };
   return (
     <>

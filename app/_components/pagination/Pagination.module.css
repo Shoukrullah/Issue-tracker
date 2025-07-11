@@ -1,44 +1,47 @@
-
 .paginationContainer {
-    display: flex;
-    align-items: center;
-    position: relative;
-    margin-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  position: relative;
+  margin-top: 1.5rem;
+  justify-content: center;
 }
 div.infoPagination {
-    font-size: small;
+  font-size: small;
 }
 .btnContainer {
-    margin-left: 1rem;
-    position: absolute;
-    left: 8rem
+  margin-left: 1rem;
+  /* position: absolute;
+  left: 8rem; */
 }
 .btn {
-    cursor: pointer;
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    outline: 0;
-    border: none;
-    border-radius: .3rem;
-    padding: .5rem .6rem;
-    margin-left: .5rem;
-    color: var(--dark--brand--2);
-    font-size: medium;  
+  cursor: pointer;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  outline: 0;
+  border: none;
+  border-radius: 0.3rem;
+  padding: 0.5rem 0.6rem;
+  margin-left: 0.5rem;
+  color: var(--dark--brand--2);
+  font-size: medium;
 }
 
 .okay:hover {
-    background-color: aliceblue;
+  background-color: aliceblue;
 }
 .okay:active {
-    background-color: rgb(214, 235, 254);
-
+  background-color: rgb(214, 235, 254);
 }
 .disabled {
-color: rgb(196, 195, 195);
-background-color: rgb(242, 242, 242);
-cursor:not-allowed;
+  color: rgb(196, 195, 195);
+  background-color: rgb(242, 242, 242);
+  cursor: not-allowed;
+}
 
+@media screen and (min-width: 768px){
+    .paginationContainer {
+        justify-content: flex-start;
+    }
     
-
 }

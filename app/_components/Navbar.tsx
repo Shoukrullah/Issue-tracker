@@ -11,7 +11,9 @@ function Navbar() {
           <Logo />
           <NavItems />
         </div>
-        <UserSession />
+        <div className={styles.userHandle}>
+          <UserSession />
+        </div>
       </div>
     </div>
   );

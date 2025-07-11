@@ -2,6 +2,7 @@
   content: "";
   position: fixed;
   top: 0;
+  left: 0;
   width: 100vw;
   height: 100vh;
   background-color: rgba(8, 0, 0, 0.623);
@@ -19,6 +20,7 @@
   top: 35%;
   backdrop-filter: blur(1rem);
   box-shadow: 1px 5px 5px 1px #0000004d;
+  margin: 0 1rem;
 }
 .modalWindowContainer div p:first-of-type {
   font-weight: bolder;

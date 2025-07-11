@@ -1,16 +1,11 @@
-'use client'
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { AiFillBug } from "../../node_modules/react-icons/ai";
 
 function Logo() {
-    const router = useRouter();
-    const handelClick = ()=> {
-        router.push('/')
-    }
   return (
-    <div onClick={handelClick}>
+    <Link href="/">
       <AiFillBug />
-    </div>
+    </Link>
   );
 }
 

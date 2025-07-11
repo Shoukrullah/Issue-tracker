@@ -31,7 +31,7 @@ TYPOGRAPHY SYSTEM
 }
 :root {
   --primary--color: #4c51bf;
-  --secondary--color: ;
+  --secondary--color: #bee3f8;
   --ternary--color: ;
   --dark--brand--1: #030712;
   --dark--brand--2: #2d3748;
@@ -41,8 +41,12 @@ TYPOGRAPHY SYSTEM
   --error--brand--1: #c53030;
   --error--brand--2: #fed7d7;
   --green--brand--1: #38a169;
-  --green--brand--2: #C6F6D5;
+  --green--brand--2: #c6f6d5;
+  --bg--color--light: #ffff;
 }
+
+
+
 html {
   font-size: 62.5%;
   scroll-behavior: smooth;
@@ -53,6 +57,8 @@ body {
   font-family: inherit;
   font-family: inherit;
   color: var(--dark--brand--1);
+  background-color: var(--bg--color--light);
+  padding: 0 1rem;
 }
 
 ul {
@@ -75,6 +81,9 @@ a {
 .active-link {
   color: var(--dark--brand--1);
 }
+.nonActive-link {
+  color: inherit;
+}
 .marginFormContainer {
   margin-top: 3rem;
 }
@@ -84,3 +93,14 @@ a {
   align-items: center;
   justify-content: space-between;
 }
+
+@media screen and (min-width: 1024px) {
+  body {
+    padding: 0;
+  }
+}
+/* @media screen and (max-width: 1024px) {
+  body {
+    padding: 1rem;
+  }
+} */

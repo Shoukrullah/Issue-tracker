@@ -3,8 +3,19 @@
     width: 12rem;
     background-color: transparent;
     height: 2.8rem;
+    position: absolute;
+    top: .5rem;
+    border: 0;
+}
+@media screen and (min-width:768px) {
+    .AssigneeSelectContainer {
+        font-size: small;
+    width: 12rem;
+    background-color: transparent;
+    height: 2.8rem;
     position: relative;
     border: 0;
+    }
 }
 
 .AssigneeSelectContainer div:first-child {

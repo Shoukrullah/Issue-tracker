@@ -3,13 +3,13 @@ import { prisma } from "@/prisma/clientPrisma";
 import { RiPenNibLine } from "react-icons/ri";
 import LinkTo from "../_components/LinkTo";
 import Table from "../_components/forms/Table";
+import Pagination from "../_components/pagination/Pagination";
 import DropDownStructure from "../_components/reactDropDown/DropDownStructure";
 import { Status } from "../generated/prisma";
+import { SearchParamsIssuePage } from "../lib";
 import filterData from "../lib/filteringData";
 import tableHeadings from "../lib/tableHeadings";
-import { SearchParamsIssuePage } from "../lib";
-import Pagination from "../_components/pagination/Pagination";
-import delay from "delay";
+import { Metadata } from "next";
 
 const LIMIT = 10;
 const validOrderBy = tableHeadings.map((head) => head.value);
@@ -46,8 +46,6 @@ async function IssuePage({ searchParams }: SearchParamsIssuePage) {
 
   const totalPages = Math.ceil(totalCount / LIMIT);
 
-  await delay(4000)
-
   return (
     <div className="max-width">
       <div className={styles.issuePageContainer}>
@@ -63,4 +61,8 @@ async function IssuePage({ searchParams }: SearchParamsIssuePage) {
 }
 
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = {
+  title: "Issue Tracker - Issues List",
+  description: "View the Issues which is been made it.",
+};
 export default IssuePage;

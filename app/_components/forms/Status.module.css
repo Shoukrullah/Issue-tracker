@@ -3,7 +3,7 @@
   color: var(--primary--color);
   border-radius: 0.2rem;
   padding: 0.2rem 0.5rem;
-  font-size: 1.3rem;
+  font-size: 1.4rem;
 }
 .StatusContainer .Open span {
   background-color: #fff5f5;
@@ -12,4 +12,10 @@
 .StatusContainer .Closed span {
   background-color: #f0fff4;
   color: var(--green--brand--1);
+}
+
+@media screen and (min-width:768px) {
+  .StatusContainer {
+    font-size: 1.4rem;
+  }
 }

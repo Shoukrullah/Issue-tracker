@@ -2,7 +2,7 @@ const navigationItems = [
   {
     id:1,
     label: "Dashboard",
-    href: "/dashboard",
+    href: "/",
   },
   {
     id:2,

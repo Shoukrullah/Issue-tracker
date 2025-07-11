@@ -1,0 +1,7 @@
+ .chartContainer svg  {
+    outline:  0;
+    border: 1px solid var(--dark--brand--4);
+    border-radius: .5rem;
+    margin-top: 2rem;
+    padding: 1rem;
+}   

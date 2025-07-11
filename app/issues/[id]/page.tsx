@@ -1,44 +1,54 @@
 import EditButtons from "@/app/_components/EditButtons";
-import { prisma } from "@/prisma/clientPrisma";
-import { notFound } from "next/navigation";
-import styles from "./IssuePageDetails.module.css";
 import IssueDetailOfEachPerson from "@/app/_components/IssueDetailOfEachPerson";
 import ModalWindow from "@/app/_components/ModalWindow";
+import authOptions from "@/app/api/auth/[...nextauth]/authOptions";
+import { prisma } from "@/prisma/clientPrisma";
 import { getServerSession } from "next-auth";
-import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+import { notFound } from "next/navigation";
+import styles from "./IssuePageDetails.module.css";
 interface Props {
-  params: {
+  params: Promise<{
     id: string;
-  };
-  searchParams: {
+  }>;
+  searchParams: Promise<{
     delete: string;
-  };
+  }>;
 }
 
-async function IssuePageDetails({ params: { id }, searchParams }: Props) {
+async function IssuePageDetails({ params, searchParams }: Props) {
+  const myParams = await params;
+  const mySearchParams = await searchParams;
   const result = await prisma.issue.findUnique({
     where: {
-      id: parseInt(id),
+      id: parseInt(myParams.id),
     },
   });
   const session = await getServerSession(authOptions);
   if (!result) notFound();
 
-  // await delay(4000);
   return (
     <>
-      {searchParams.delete === "isAccepted" && (
-        <ModalWindow id={parseInt(id)} />
+      {mySearchParams.delete === "isAccepted" && (
+        <ModalWindow id={parseInt(myParams.id)} />
       )}
       <div className={`${styles.IssueDetailsContainer} max-width`}>
         <IssueDetailOfEachPerson result={result} />
         <EditButtons
-          deleting={searchParams.delete === "deleting"}
+          deleting={mySearchParams.delete === "deleting"}
           result={result}
         />
       </div>
     </>
   );
 }
-
+export async function generateMetadata({ params }: Props) {
+  const myParams = await params;
+  const issue = await prisma.issue.findUnique({
+    where: { id: parseInt(myParams.id) },
+  });
+  return {
+    title: "Issue of:" + " " + issue?.title,
+    description: "Details of issue" + issue?.id,
+  };
+}
 export default IssuePageDetails;

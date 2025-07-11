@@ -7,7 +7,6 @@ import Link from "next/link";
 
 function DeleteIssueButton({ deleting }: { deleting: boolean }) {
   const pathName = usePathname();
-  console.log(pathName);
   return (
     <div>
       <Link

@@ -1,5 +1,6 @@
 .borderBottom {
     border-bottom: 1px solid var(--dark--brand--4);
+    /* padding: 0 1rem; */
 }
 .navbarWrapper {
     display: flex;
@@ -35,3 +36,14 @@
     position: relative;
     top:.2rem;
 }
+.userHandle {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+} 
+/* @media screen and  (min-width: 768) {
+    .borderBottom {
+        padding: 0
+    }
+
+} */

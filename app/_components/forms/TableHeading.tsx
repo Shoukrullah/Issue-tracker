@@ -2,18 +2,16 @@
 import { Status } from "@/app/generated/prisma";
 import tableHeadings from "@/app/lib/tableHeadings";
 import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { RxArrowDown, RxArrowUp } from "react-icons/rx";
 
 interface Props {
-  searchParams: { status: Status; orderBy: string; order: "ASC" | "DESC" };
+  searchParams: { status: Status; orderBy: string; order?: "ASC" | "DESC" };
 }
 
 function TableHeading({ searchParams }: Props) {
   const [isSorted, setSorted] = useState(0);
-  const searchParamsClient = useSearchParams();
-  const pathName = usePathname();
   const router = useRouter();
 
   useEffect(() => {
@@ -21,10 +19,7 @@ function TableHeading({ searchParams }: Props) {
       setSorted(0);
     }
   }, [isSorted, searchParams]);
-  console.log(isSorted);
-  const newOrder = isSorted === 1 ? "ASC" : isSorted === 2 ? "DESC" : "";
   const params = new URLSearchParams(searchParams);
-  console.log(params.get("order") ? params.delete("order") : params.toString());
 
   return (
     <thead>
