@@ -1,5 +1,5 @@
 .IssueDetailsContainer {
-  margin-top: 3rem !important;
+  margin-top: 2rem !important;
   display: grid;
   grid-template-columns: 1fr;
   gap: 1rem;
@@ -12,6 +12,9 @@
     gap: 10rem;
     position: static;
   }
+}
+.h2 {
+  padding-bottom: .3rem;
 }
 .issueDetails {
   display: flex;
@@ -27,7 +30,7 @@
   border-radius: 0.7rem;
   width: 100%;
   min-height: 12rem;
-  margin-top: 0.5rem;
+  margin-top: 0.8rem;
 }
 .skeltonClass {
   display: block !important;

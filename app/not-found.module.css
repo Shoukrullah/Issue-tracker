@@ -1,0 +1,27 @@
+.notFoundContainer {
+    position: absolute;
+    content: '';
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    display: flex;
+    gap: 2rem;
+    align-items: center;   
+    width: 34rem;
+}
+.notFoundContainer p {
+    position: relative;
+}
+.notFoundContainer p::after {
+    background-color: var(--dark--brand--4);
+    width: .1rem;
+    height: 9rem;
+    position: absolute;
+    content: '';
+    right: -10px;
+    top: 50%;
+    transform: translate(-50%,-50%);
+
+    
+    
+}

@@ -12,7 +12,7 @@ function IssueDetailOfEachPerson({ result }: Props) {
     result.description.at(0)?.toUpperCase() + result.description.slice(1);
   return (
     <div>
-      <h2>{myTitle}</h2>
+      <h2 className={styles.h2}>{myTitle}</h2>
       <div className={styles.issueDetails}>
         <Status issue={result} />
         <p>{result.createdAt.toDateString()}</p>

@@ -4,6 +4,7 @@ import ReactQueryProvider from "./_components/ReactQueryProvider";
 import AuthProvider from "./auth/Provider";
 import "./globals.css";
 import { Metadata } from "next";
+import { notFound } from "next/navigation";
 
 const Inter = localFont({
   src: "../public/fonts/Inter-Regular.woff2",
@@ -15,6 +16,7 @@ interface Props {
 export const metadata:Metadata = {
   icons: '/favicon.png'
 }
+
 
 function RootLayout({ children }: Props) {
   return (
