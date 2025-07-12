@@ -1,14 +1,15 @@
 "use client";
+import axios, { AxiosError } from "axios";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { RiCheckFill } from "react-icons/ri";
 import { RxChevronDown } from "react-icons/rx";
 import { Issue } from "../generated/prisma";
-import axios from "axios";
 import useUsers from "../hooks/useUsers";
 import styles from "./AssigneeSelect.module.css";
 import Button from "./Button";
 import MySkelton from "./Skeletons/MySkelton";
+import { toast, Toaster } from "react-hot-toast";
 
 function AssigneeSelect({ result }: { result: Issue }) {
   const { data, isError, isLoading } = useUsers();
@@ -24,7 +25,8 @@ function AssigneeSelect({ result }: { result: Issue }) {
       }
     });
   }, [isOpen]);
-  const users = data?.find((user) => user.id === result.assignedToUserID) || null;
+  const users =
+    data?.find((user) => user.id === result.assignedToUserID) || null;
 
   useEffect(() => {
     if (users) setAssigned(true);
@@ -43,77 +45,85 @@ function AssigneeSelect({ result }: { result: Issue }) {
   if (isError) return;
 
   return (
-    <div
-      ref={ref}
-      className={styles.AssigneeSelectContainer}
-      onClick={() => {
-        setOpen(true);
-      }}
-    >
-      <div>
-        <p>{isAssigned ? users?.name : "Unassigned"}</p>
-        <RxChevronDown
-          className={`${isOpen ? styles.rotate : styles.comeBack}`}
-        />
-      </div>
-      {isOpen && (
+    <>
+      <div
+        ref={ref}
+        className={styles.AssigneeSelectContainer}
+        onClick={() => {
+          setOpen(true);
+        }}
+      >
         <div>
-          <p>{isChanging ? "Assigning..." : "Suggestions"}</p>
-          <ul>
-            {data?.map((user) => (
-              <li key={user.id}>
-                <Button
-                  justifyContent="center"
-                  bgColor="transparent"
-                  width="100%"
-                  disabled={!isAssigned}
-                  onClick={async () => {
-                    try {
-                      setChanging(true);
-                      await axios.patch(`/api/issues/${result.id}`, {
-                        assignedToUserId: null,
-                      });
-                      setOpen(false);
-                      setAssigned(false);
-                      setChanging(false);
-                      router.refresh();
-                    } catch (error) {
-                      console.log(error);
-                    }
-                  }}
-                >
-                  {!isAssigned && <RiCheckFill color="green" />}
-                  Unassigned
-                </Button>
-
-                <Button
-                  justifyContent="center"
-                  bgColor="transparent"
-                  width="100%"
-                  disabled={isAssigned}
-                  onClick={async () => {
-                    try {
-                      setChanging(true);
-                      await axios.patch(`/api/issues/${result.id}`, {
-                        assignedToUserId: user.id,
-                      });
-                      setOpen(false);
-                      setAssigned(true);
-                      setChanging(false);
-                      router.refresh();
-                    } catch (error) {
-                      console.log(error);
-                    }
-                  }}
-                >
-                  {isAssigned && <RiCheckFill color="green" />} {user?.name}
-                </Button>
-              </li>
-            ))}
-          </ul>
+          <p>{isAssigned ? users?.name : "Unassigned"}</p>
+          <RxChevronDown
+            className={`${isOpen ? styles.rotate : styles.comeBack}`}
+          />
         </div>
-      )}
-    </div>
+        {isOpen && (
+          <div>
+            <p>{isChanging ? "Assigning..." : "Suggestions"}</p>
+            <ul>
+              {data?.map((user) => (
+                <li key={user.id}>
+                  <Button
+                    justifyContent="center"
+                    bgColor="transparent"
+                    width="100%"
+                    disabled={!isAssigned}
+                    onClick={async () => {
+                      try {
+                        setChanging(true);
+                        await axios.patch(`/api/issues/${result.id}`, {
+                          assignedToUserId: null,
+                        });
+                        setOpen(false);
+                        setAssigned(false);
+                        setChanging(false);
+                        router.refresh();
+                      } catch (error) {
+                        setChanging(false);
+                        setOpen(false);
+                        toast.error((error as AxiosError).message);
+                      }
+                    }}
+                  >
+                    {!isAssigned && <RiCheckFill color="green" />}
+                    Unassigned
+                  </Button>
+
+                  <Button
+                    justifyContent="center"
+                    bgColor="transparent"
+                    width="100%"
+                    disabled={isAssigned}
+                    onClick={async () => {
+                      try {
+                        setChanging(true);
+                        await axios.patch(`/api/issues/${result.id}`, {
+                          assignedToUserId: user.id,
+                        });
+                        setOpen(false);
+                        setAssigned(true);
+                        setChanging(false);
+                        router.refresh();
+                      } catch (error) {
+                        setOpen(false);
+                        setChanging(false);
+
+                        toast.error((error as AxiosError).message);
+                      }
+                    }}
+                  >
+                    {isAssigned && <RiCheckFill color="green" />} {user?.name}
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+      <Toaster />
+    </>
   );
 }
 

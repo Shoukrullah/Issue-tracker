@@ -4,8 +4,6 @@ import Chart from "./_components/_Dashboard/Chart";
 import IssuesSummary from "./_components/_Dashboard/IssuesSummary";
 import LatestIssues from "./_components/_Dashboard/LatestIssues";
 import { Metadata } from "next";
-import delay from "delay";
-
 async function Dashboard() {
   const allIssues = await prisma.issue.findMany();
   const inProgressUsers = allIssues.filter(
