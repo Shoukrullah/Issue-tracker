@@ -7,10 +7,11 @@
     display: flex;
     gap: 2rem;
     align-items: center;   
-    width: 34rem;
+    white-space: nowrap;
 }
 .notFoundContainer p {
     position: relative;
+    font-size: 2rem;
 }
 .notFoundContainer p::after {
     background-color: var(--dark--brand--4);
@@ -20,8 +21,11 @@
     content: '';
     right: -10px;
     top: 50%;
-    transform: translate(-50%,-50%);
+    transform: translate(-50%,-50%);   
+}
 
-    
-    
+@media screen and (min-width:768px) {
+    .notFoundContainer p {
+        font-size: medium;
+    }
 }
